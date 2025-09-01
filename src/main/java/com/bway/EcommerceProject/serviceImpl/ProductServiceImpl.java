@@ -60,7 +60,21 @@ public class ProductServiceImpl implements ProductService{
 		
 	}
 
-	
-	
+	@Override
+	public List<Product> getDashboardProducts() {
+		
+		
+		return pr.findByDisplayAtDashboardTrue();
+	}
+
+	@Override
+	public Product toggleDisplayAtDashboard(long id, boolean display) {
+		
+		 Product product = pr.findById(id)
+	                .orElseThrow(() -> new RuntimeException("Product not found")); 
+		 
+		 product.setDisplayAtDashboard(display);
+		 return pr.save(product);
+	}	
 	
 }

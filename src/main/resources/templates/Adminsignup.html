@@ -5,68 +5,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Signup Page</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" 
         integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
     <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
         .form-signup {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
             width: 100%;
-            max-width: 330px;
-            padding: 15px;
-            margin: auto;
+            text-align: center;
         }
-        
-        .form-signup .form-floating:focus-within {
-            z-index: 2;
+
+        .form-signup img {
+            width: 80px;
+            margin-bottom: 15px;
         }
-        
-        .form-signup input[type="email"],
-        .form-signup input[type="password"] {
-            direction: ltr;
-            margin-bottom: 10px;
+
+        .form-signup h1 {
+            margin-bottom: 20px;
+        }
+
+        .form-signup .form-control {
+            margin-bottom: 15px;
             border-radius: 5px;
         }
+
+        .form-signup input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .form-signup input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
     </style>
+    <script>
+        function validateForm(event) {
+            let isValid = true;
+            const nameRegex = /^[A-Za-z]+$/;
+            const usernameRegex = /^[A-Za-z0-9_]+$/;
+            const passwordRegex = /^.{6,}$/;
+
+            const firstName = document.forms["signupForm"]["fname"].value;
+            const lastName = document.forms["signupForm"]["lname"].value;
+            const username = document.forms["signupForm"]["username"].value;
+            const password = document.forms["signupForm"]["password"].value;
+            
+            document.getElementById("fnameError").textContent = firstName ? (nameRegex.test(firstName) ? "" : "Only letters allowed") : "First Name is required";
+            document.getElementById("lnameError").textContent = lastName ? (nameRegex.test(lastName) ? "" : "Only letters allowed") : "Last Name is required";
+            document.getElementById("usernameError").textContent = username ? (usernameRegex.test(username) ? "" : "Only letters, numbers, and underscore allowed") : "Username is required";
+            document.getElementById("passwordError").textContent = password ? (passwordRegex.test(password) ? "" : "Password must be at least 6 characters") : "Password is required";
+            
+            if (!firstName || !lastName || !username || !password ||
+                !nameRegex.test(firstName) || !nameRegex.test(lastName) ||
+                !usernameRegex.test(username) || !passwordRegex.test(password)) {
+                event.preventDefault();
+            }
+        }
+    </script>
 </head>
 
-<body class="text-center">
-    <main class="form-signup">
-    
-        <form action="/adminsignupmethod" method="post">
-        
-        
-            <img class="mb-4" src="https://via.placeholder.com/150" alt="" width="72" height="72">
-            <h1 class="h3 mb-3 fw-normal">Sign Up</h1>
+<body>
+    <div class="form-signup">
+        <form name="signupForm" action="/adminsignupmethod" method="post" onsubmit="validateForm(event)">
+            <h1 class="h4 mb-3">Sign Up</h1>
 
-            <div class="form-floating">
-                <input type="text" class="form-control" id="floatingInput" placeholder="firstname" name="fname">
-                <label for="floatingInput"></label>
-            </div>
-
-			  <div class="form-floating">
-                <input type="text" class="form-control" id="floatingInput" placeholder="lastname" name="lname">
-                <label for="floatingInput"></label>
-                
-            </div>
+            <input type="text" class="form-control" placeholder="First Name" name="fname" required>
+            <div class="error" id="fnameError"></div>
             
+            <input type="text" class="form-control" placeholder="Last Name" name="lname" required>
+            <div class="error" id="lnameError"></div>
             
-             <div class="form-floating">
-                <input type="text" class="form-control" id="floatingInput" placeholder="username" name="username">
-                <label for="floatingInput"></label>
-            </div>
-			
-            <div class="form-floating">
-                <input type="password" class="form-control" id="floatingPassword" placeholder="Password" name="password">
-                <label for="floatingInput"></label>
+            <input type="text" class="form-control" placeholder="Username" name="username" required>
+            <div class="error" id="usernameError"></div>
+            
+            <input type="password" class="form-control" placeholder="Password" name="password" required>
+            <div class="error" id="passwordError"></div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                <label class="form-check-label" for="termsCheck">I agree to the terms and conditions</label>
             </div>
 
-            <div class="checkbox mb-3">
-                <label>
-                    <input type="checkbox" value="agree" required> I agree to the terms and conditions
-                </label>
-            </div>
-            <input type="submit" value="submit">
+            <input type="submit" value="Sign Up">
         </form>
-    </main>
+    </div>
 </body>
-
 </html>

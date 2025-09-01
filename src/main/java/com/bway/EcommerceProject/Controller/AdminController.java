@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import com.bway.EcommerceProject.model.Admin;
 import com.bway.EcommerceProject.service.Adminservice;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class AdminController {
 	
@@ -36,14 +38,24 @@ public class AdminController {
 	}
 	
 	@PostMapping("/adminloginmethod")
-	public String postAdminloginpage(@ModelAttribute Admin ad, Model model) {
+	public String postAdminloginpage(@ModelAttribute Admin ad, Model model,HttpSession session) {
 	
 		Admin add=adminservice.login(ad.getUsername(), ad.getPassword());
 		
 		if(add!=null) {
+			session.setAttribute("validadmin", add);
+			session.setMaxInactiveInterval(2000);
 			return "AdminDashboard";
 		}
 		model.addAttribute("error","User not found");
 		return"Adminlogin";
 	}
+	
+	@GetMapping("/adminlogout")
+	public String adminlogout(HttpSession session) {
+		session.invalidate();
+		
+		return "redirect:/adminloginmethod";
+	}
+	
 }

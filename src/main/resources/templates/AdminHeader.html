@@ -4,44 +4,53 @@
     <meta charset="ISO-8859-1">
     <title>Navbar</title>
     <style>
-        /* Basic reset */
+        /* Reset default styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Style the navbar container */
+        /* Navbar container */
         .navbar {
-            background-color: #333;
-            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 15px 30px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
         }
 
         /* Navbar links */
+        .navbar .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
         .navbar a {
-            float: left;
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 20px;
             text-decoration: none;
-            font-size: 17px;
+            color: white;
+            font-size: 18px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease-in-out;
         }
 
-        /* Change color on hover */
+        /* Hover effect */
         .navbar a:hover {
-            background-color: #ddd;
-            color: black;
+            background-color: #34495e;
         }
 
-        /* Right-aligned "Logout" option */
-        .navbar a.logout {
-            float: right;
-            background-color: #ff4d4d; /* Red background for logout */
+        /* Logout button */
+        .navbar .logout {
+            background-color: #e74c3c;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
         }
 
-        .navbar a.logout:hover {
-            background-color: #e60000; /* Darker red on hover */
+        .navbar .logout:hover {
+            background-color: #c0392b;
         }
     </style>
 </head>
@@ -49,11 +58,13 @@
 
     <!-- Navbar HTML -->
     <div class="navbar">
-        <a href="/addproductmethod">Add Product</a>
-        <a href="/productlistmethod">Product List</a>
-        <a href="/employee">Employee</a>
-        <a href="/employeelist">Employee List</a>
-        <a href="/logout" class="logout">Logout</a>
+        <div class="nav-links">
+            <a href="/addproductmethod">Add Car</a>
+            <a href="/productlistmethod">Car List</a>
+            <a href="/employee">Employee</a>
+            <a href="/employeelist">Employee List</a>
+        </div>
+        <a href="/adminlogout" class="logout">Logout</a>
     </div>
 
 </body>

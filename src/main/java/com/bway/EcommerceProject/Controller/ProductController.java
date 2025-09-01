@@ -11,19 +11,26 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bway.EcommerceProject.model.Product;
 import com.bway.EcommerceProject.model.ProductAtDb;
+import com.bway.EcommerceProject.model.Userdetails;
 import com.bway.EcommerceProject.service.ProductAtDbService;
 import com.bway.EcommerceProject.service.ProductService;
+import com.bway.EcommerceProject.service.Userserv;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class ProductController {
@@ -33,6 +40,9 @@ public class ProductController {
 	
 	@Autowired
 	private ProductAtDbService pss;
+	
+	@Autowired
+	private Userserv userservice;
 	
 	@GetMapping("/addproductmethod")
 	public String getaddproduct() {
@@ -89,8 +99,11 @@ public class ProductController {
 	}
 	
 	@GetMapping("/car/details/{id}")
-	public String carDetails(@PathVariable("id") long id,Model model) {
+	public String carDetails(@PathVariable("id") long id,Model model, HttpSession session) {
 		
+		if(session.getAttribute("validuser")==null) {
+			return "Login";
+		}
 		Product p=ps.findbyID(id);
 		
 		model.addAttribute("p",p);
@@ -100,21 +113,19 @@ public class ProductController {
 	@PostMapping("/search")
 	public String SearchProduct(@RequestParam("keyword") String keyword,Model model) {
 		
-		List<Product> products=ps.SearchProducts(keyword);
-		model.addAttribute("products",products);
+		List<Product> cars=ps.SearchProducts(keyword);
+		model.addAttribute("cars",cars);
 		return "SearchResults";
 	}
 	
 	
-	
-	@GetMapping("/dashboard/display/{id}")
-	public String displayProductToDb(@PathVariable("id") long id,Model model) {
-		
-		Product p=ps.findbyID(id);
-		model.addAttribute("productlist",p);
-		
-		return "Dashboard";
-	}
+	@PutMapping("/{id}/display")
+    public ResponseEntity<Product> toggleDisplay(@PathVariable("id") Long id, @RequestParam("display") boolean display) {
+        Product updatedProduct = ps.toggleDisplayAtDashboard(id, display);
+        return ResponseEntity.ok(updatedProduct);
+    }
+
+	 	
 }
 
 

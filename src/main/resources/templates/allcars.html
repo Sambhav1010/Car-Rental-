@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Cars - Car Rental System</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script> <!-- For icons -->
+    <style>
+        .card img {
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+        .car-card {
+            transition: transform 0.3s ease-in-out;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .car-card:hover {
+            transform: scale(1.05);
+        }
+        .navbar {
+            margin-bottom: 2rem;
+        }
+        .btn-back {
+            margin: 20px auto;
+            display: block;
+            width: 150px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<th:block th:insert="Header.html"></th:block>
+
+<!-- Page Header -->
+<div class="container text-center">
+    <h1 class="mb-4">Explore All Available Cars</h1>
+    <p>Find the perfect car for your journey, from luxury to economy.</p>
+</div>
+
+<!-- All Cars List -->
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mb-4" th:each="car : ${allcars}">
+            <div class="card car-card">
+                <img th:src="@{/photos/{imagename}(imagename=${car.imagename})}" class="card-img-top" alt="Car Image">
+                <div class="card-body text-center">
+                    <h5 class="card-title" th:text="${car.name}">Car Name</h5>
+                    <p class="card-text">
+                        <strong>Rs <span th:text="${car.price}"></span> / Day</strong>
+                    </p>
+                    <a th:href="@{/car/details/{id}(id=${car.id})}" class="btn btn-primary">Rent Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back Button -->
+<div class="text-center">
+    <a href="/homemethod" class="btn btn-secondary btn-back">Back to Home</a>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p>&copy; 2024. All rights reserved.</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

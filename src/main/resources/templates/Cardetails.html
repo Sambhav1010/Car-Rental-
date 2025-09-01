@@ -3,26 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Car Details</title>
-    <!-- Bootstrap CSS -->
+    <title>Product Details</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Date Range Picker CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
     <style>
-        /* Custom styling */
-        .car-details-container {
+        .product-details-container {
             margin-top: 50px;
         }
-        .car-card {
+        .product-card {
             background-color: #f8f9fa;
             border-radius: 8px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .car-card img {
-            border-radius: 8px 8px 0 0;
-        }
-        .car-info {
             padding: 20px;
+        }
+        .product-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px 8px 0 0;
         }
         .btn-book-now {
             background-color: #007bff;
@@ -38,53 +35,77 @@
 </head>
 <body>
 
-<div class="container car-details-container">
+<div class="container product-details-container">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="car-card card">
-                <img th:src="@{/photos/{imagename}(imagename=${p.imagename})}" class="card-img-top" alt="Car Image">
-                <div class="car-info">
-                    <h2 class="card-title text-center" th:text="${p.name}">Car Name</h2>
-                    
-                    <p class="text-muted text-center" th:text="'Price: $' + ${p.price}">Price: $XXXX</p>
-                    
+            <div class="product-card card">
+                <img th:src="@{'/photos/' + ${p.imagename}}" class="card-img-top" alt="Product Image">
+                <div class="product-info">
+                    <h2 class="card-title text-center" th:text="${p.name}">Product Name</h2>
+                    <p class="text-muted text-center" th:text="'Price per Day: Rs ' + ${p.price}"></p>
                     <hr>
+
+                    <!-- Booking Form -->
+                    <form th:action="@{/book}" method="post">
                     
-                    <!-- Date Range Picker Form -->
-                    <form th:action="@{/car/book}" method="post">
-                        <div class="form-group">
-                            <label for="bookingDateRange">Select Booking Date Range</label>
-                            <input type="text" id="bookingDateRange" name="bookingDateRange" class="form-control" required />
-                        </div>
+                    	<input type="hidden" name="userId" th:value="${session.validuser.id}">
+                        <input type="hidden" name="productId" th:value="${p.id}">
                         
+
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" name="startDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" name="endDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numberOfDays">Number of Days</label>
+                            <input type="text" id="numberOfDays" name="numberOfDays" class="form-control" readonly />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalCost">Total Cost</label>
+                            <input type="text" id="totalCost" name="totalCost" class="form-control" readonly />
+                        </div>
+
                         <div class="text-center">
-                            <button type="submit" class="btn btn-book-now">Confirm booking</button>
+                            <button type="submit" class="btn btn-book-now">Confirm Booking</button>
                         </div>
                     </form>
+
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- jQuery -->
+<!-- Scripts -->
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<!-- Moment.js for date handling -->
 <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
-<!-- Date Range Picker JS -->
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
 <script type="text/javascript">
-    $(function() {
-        $('#bookingDateRange').daterangepicker({
-            timePicker: true,
-            timePicker24Hour: true,
-            locale: {
-                format: 'YYYY-MM-DD HH:mm'
-            },
-            startDate: moment().startOf('hour'),
-            endDate: moment().startOf('hour').add(24, 'hour')
-        });
+    $(document).ready(function() {
+        var pricePerDay = parseFloat("[[${p.price}]]");
+
+        function calculateDaysAndCost() {
+            var startDate = new Date($('#startDate').val());
+            var endDate = new Date($('#endDate').val());
+
+            if (!isNaN(startDate) && !isNaN(endDate) && endDate >= startDate) {
+                var days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+                $('#numberOfDays').val(days);
+                $('#totalCost').val('Rs ' + (days * pricePerDay).toFixed(2));
+            } else {
+                $('#numberOfDays').val('');
+                $('#totalCost').val('');
+            }
+        }
+
+        $('#startDate, #endDate').on('change', calculateDaysAndCost);
     });
 </script>
 

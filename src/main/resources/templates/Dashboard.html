@@ -12,6 +12,24 @@
         .navbar {
             margin-bottom: 2rem;
         }
+        .see-all-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s ease-in-out;
+        }
+        .see-all-btn:hover {
+            background-color: #0056b3;
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -20,7 +38,7 @@
 
 <!-- Header Section -->
 <div class="container text-center">
-    <h1 class="mb-4">Welcome to CarRental System</h1>
+    <h1 class="mb-4">Welcome to AR Car Rental System</h1>
     <p>Your one-stop destination for renting luxury, economy, and sports cars.</p>
 </div>
 
@@ -31,7 +49,6 @@
             <label for="carName" class="sr-only">Car Name</label>
             <input type="text" class="form-control" id="carName" name="keyword" placeholder="Car Name" th:value="${name}">
         </div>
-       
         <button type="submit" class="btn btn-primary mb-2">Search</button>
     </form>
 </div>
@@ -41,24 +58,29 @@
     <h2 class="text-center mb-4">Demo Cars</h2>
     
     <div class="row">
-        <div class="col-md-4 mb-4" th:each="car : ${productlist}">
+        <div class="col-md-4 mb-4" th:each="car : ${productlisttt}">
             <div class="card">
                 <img th:src="@{/photos/{imagename}(imagename=${car.imagename})}" class="card-img-top" alt="Car Image">
                 <div class="card-body">
                     <h5 class="card-title" th:text="${car.name}">Car Name</h5>
                     <p class="card-text">
-                        <span>$</span><span th:text="${car.price}">Price</span> / Day
+                        <span>Rs</span><span th:text="${car.price}">Price</span> / Day
                     </p>
-                    <a th:href="@{/car/details/{id}(id=${car.id})}" class="btn btn-primary">rent now</a>
+                    <a th:href="@{/car/details/{id}(id=${car.id})}" class="btn btn-primary">Rent Now</a>
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- See All Cars Button -->
+    <div class="text-center">
+        <a href="/allcars" class="see-all-btn">See All Cars</a>
     </div>
 </div>
 
 <!-- Footer -->
 <footer class="bg-dark text-white text-center py-3 mt-5">
-    <p>&copy; 2024 CarRental. All rights reserved.</p>
+    <p>&copy; 2024 . All rights reserved.</p>
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>

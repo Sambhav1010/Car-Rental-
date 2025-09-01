@@ -5,26 +5,80 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <script src="https://kit.fontawesome.com/a076d05399.js"></script> <!-- For icons -->
     <style>
-        .card img {
-            height: 200px;
-            object-fit: cover;
-        }
+        /* Navbar Styling */
         .navbar {
-            margin-bottom: 2rem;
+            background: linear-gradient(90deg, #1e3c72, #2a5298); /* Gradient background */
+            padding: 15px 30px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: white !important;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar-brand:hover {
+            color: #ffcc00 !important;
+        }
+
+        .navbar-nav .nav-item {
+            margin-right: 15px;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-size: 18px;
+            padding: 10px 15px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+
+        .btn-login {
+            background-color: #ffcc00;
+            color: black !important;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .btn-login:hover {
+            background-color: #e6b800;
+        }
+
+        .btn-logout {
+            background-color: #ff4d4d;
+            color: white !important;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .btn-logout:hover {
+            background-color: #e60000;
         }
     </style>
 </head>
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <a class="navbar-brand" href="/signinmethod">login</a>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand" href="/mybookings">myBookings</a>
+
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto">
-            <li class="nav-item ">
+            <li class="nav-item">
                 <a class="nav-link" href="/homemethod">Home</a>
             </li>
             <li class="nav-item">
@@ -37,7 +91,12 @@
                 <a class="nav-link" href="/servicemethod">Services</a>
             </li>
         </ul>
+
+        <!-- Login/Logout Button -->
+        <a th:if="${session.validuser == null}" href="/signinmethod" class="btn btn-login ml-3">Login</a>
+        <a th:if="${session.validuser != null}" href="/logout" class="btn btn-logout ml-3">Logout</a>
     </div>
 </nav>
+
 </body>
 </html>

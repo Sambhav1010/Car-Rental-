@@ -1,5 +1,6 @@
 package com.bway.EcommerceProject.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -15,8 +16,11 @@ public class Product {
 	private long id;
 	private String name;
 	private double price;
-	
 	private String imagename;
+	private boolean displayAtDashboard;
+	@Column(nullable = false, columnDefinition = "TINYINT(1) DEFAULT 0")
+	private boolean isBooked = false;
+	
 	public long getId() {
 		return id;
 	}
@@ -41,6 +45,20 @@ public class Product {
 	public void setImagename(String imagename) {
 		this.imagename = imagename;
 	}
+	public boolean isDisplayAtDashboard() {
+		return displayAtDashboard;
+	}
+	public void setDisplayAtDashboard(boolean displayAtDashboard) {
+		this.displayAtDashboard = displayAtDashboard;
+	}
+	public boolean isBooked() {
+		return isBooked;
+	}
+	public void setBooked(boolean isBooked) {
+		this.isBooked = isBooked;
+	}
+	
+	
 	
 	
 }

@@ -29,8 +29,7 @@
         }
 
         /* Style buttons */
-        input[type="submit"] {
-            background-color: #4CAF50; /* Green */
+        input[type="submit"], button {
             border: none;
             color: white;
             padding: 10px 20px;
@@ -43,8 +42,36 @@
             border-radius: 4px;
         }
 
+        input[type="submit"] {
+            background-color: #4CAF50; /* Green */
+        }
+
         input[type="submit"]:hover {
             background-color: #45a049;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .display-btn {
+            background-color: #007bff;
+        }
+
+        .display-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .remove-btn {
+            background-color: #dc3545;
+        }
+
+        .remove-btn:hover {
+            background-color: #c82333;
         }
 
         /* Image styling */
@@ -73,21 +100,35 @@
                 <td><img th:src="@{'photos/'+${p.imagename}}" width="100"/></td>
                 <td>
                     <a th:href="@{/prod/edit(id=${p.id})}"><input type="submit" value="Edit"></a>
-                    <a th:href="@{/prod/delete(id=${p.id})}"><input type="submit" value="Delete"></a>
-                     <button th:onclick="'displayProduct(' + ${p.id} + ')'">Display</button>
-                    
-                    
+                    <a th:href="@{/prod/delete(id=${p.id})}"><input type="submit" value="Delete" class="delete-btn"></a>
+                    <button th:onclick="|toggleDisplayAtDashboard(${p.id}, true)|" class="display-btn">Display on Dashboard</button>
+                    <button th:onclick="|toggleDisplayAtDashboard(${p.id}, false)|" class="remove-btn">Remove from Dashboard</button>
                 </td>
             </tr>
         </tbody>
     </table>
-    	
-    	<script>
-    		function displayProduct(productId){
-    			
-    			window.location.href=`/dashboard/display/${productId}`;
-    		}
-    	
-    	</script>
+    
+    <script>
+        function toggleDisplayAtDashboard(productId, display) {
+            productId = parseInt(productId, 10);
+
+            if (isNaN(productId)) {
+                console.error("Invalid productId:", productId);
+                return;
+            }
+
+            const url = `${productId}/display?display=${display}`;
+
+            fetch(url, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => console.log("Product updated:", data))
+            .catch(error => console.error("Error:", error));
+        }
+    </script>
 </body>
 </html>

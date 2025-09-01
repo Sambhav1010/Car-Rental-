@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.bway.EcommerceProject.model.Userdetails;
 
-public interface Userrepository extends JpaRepository<Userdetails, Integer>{
+public interface Userrepository extends JpaRepository<Userdetails, Long>{
 
 	Userdetails findByUsernameAndPassword(String un,String psw);
 }

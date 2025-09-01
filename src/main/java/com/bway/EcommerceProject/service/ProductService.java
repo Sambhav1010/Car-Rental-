@@ -15,4 +15,6 @@ public interface ProductService {
 	Product findbyID(long id);
 	List<Product> getAllProduct();
 	List<Product> SearchProducts(String keyword);
+	List<Product> getDashboardProducts();
+	Product toggleDisplayAtDashboard(long id, boolean display);
 }
